@@ -9,7 +9,7 @@ LINK_PATTERN = re.compile(r"^(linkedin\.com|github\.com|drutoai\.com|[\w.-]+\.gi
 
 ATS_STYLE = """
     @page { size: Letter; margin: 0.5in 0.6in; }
-    body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #000; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.3; color: #000; }
     a { color: #000; text-decoration: none; }
     h1 { font-size: 18pt; margin: 0 0 2px; }
     .role { font-size: 11pt; margin: 0 0 4px; }
