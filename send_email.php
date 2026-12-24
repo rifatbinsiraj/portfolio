@@ -1,8 +1,4 @@
 <?php
-// Enable error reporting for debugging
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-
 // Set the correct headers for CORS and POST requests
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: POST");
@@ -11,9 +7,9 @@ header("Access-Control-Allow-Headers: Content-Type");
 // Handle form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Sanitize form inputs
-    $name = strip_tags(trim($_POST["name"]));
-    $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
-    $message = trim($_POST["message"]);
+    $name = trim(preg_replace('/[\x00-\x1F\x7F<>"]+/', ' ', strip_tags($_POST["name"] ?? "")));
+    $email = filter_var(trim($_POST["email"] ?? ""), FILTER_SANITIZE_EMAIL);
+    $message = trim($_POST["message"] ?? "");
 
     // Validate input fields
     if (empty($name) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
